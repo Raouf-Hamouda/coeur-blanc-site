@@ -750,3 +750,19 @@ body:has(.nuit.rmd) .x7{color:var(--n)}body:has(.nuit.rmd) .x7::before{backgroun
 }
 @media(max-width:350px){.lp2 .nm,.lp2 .px{font-size:16.500px}.lp2 small{font-size:14px}}
 .nuit .of8 .b{background:var(--or);color:var(--n);border-color:var(--or)}
+
+/* panier : retirer jusqu'a 2 produits d'un pack */
+.lp2 .dp8{display:grid;gap:0;margin-top:4px}.lp2 .dp8+.cpt{display:none}
+.lp2 .dp8>.dl8{display:grid;grid-template-columns:minmax(0,1fr) auto 30px;gap:0;align-items:center;min-height:30px}
+.dl8>span{transition:opacity .35s}.dl8>:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
+.nl8{background:linear-gradient(currentColor,currentColor) 100% 54%/0 1.500px no-repeat;transition:background-size .42s var(--e)}
+.sans .nl8{background-position:0 54%;background-size:100% 1.500px}.sans>span{opacity:.45}
+.dl8 button{position:relative;justify-self:end;width:30px;height:30px;display:grid;place-items:center;justify-items:end;color:var(--n);transition:opacity .3s,visibility .3s;-webkit-tap-highlight-color:transparent}
+.dl8 button::before{content:"";position:absolute;inset:0 -12px 0 -8px}
+.dl8 svg{width:18px;height:18px;margin-right:-4px;transition:transform .45s cubic-bezier(.3,1.35,.45,1)}
+.sans svg{transform:rotate(135deg)}.dl8 button:active svg{scale:.8}
+.max .dl8 button:disabled{opacity:0;visibility:hidden}
+.mx8{display:block;margin:4px 0 2px;overflow:hidden;color:var(--t);filter:brightness(.8)}
+@media(hover:hover){.dl8 button:hover svg{scale:1.2}}
+@media(max-width:760px),(max-aspect-ratio:1/1){.lp2 .dp8>.dl8{min-height:34px}.dl8 button{height:34px}}
+@media(prefers-reduced-motion:reduce){.nl8,.dl8 svg,.dl8>span,.dl8 button{transition:none}}
