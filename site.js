@@ -630,7 +630,7 @@ function envies(z,h='h2'){z.style.setProperty('--ct',PLATS.length-1);
    const a=X.animate(s>0?[{transform:bas},{transform:'none'}]:[{transform:'none'},{transform:bas}],o);await a.finished.catch(()=>{});A.classList.remove('la');a.cancel();A.style.zIndex=B.style.zIndex=''}else{A.classList.remove('la');teinte(n)}
   marche=false;[n+1,n-1].forEach(prete);if(cible!==vu)va(cible)};
  teinte(0);const ap=new IntersectionObserver(L=>{if(L.some(e=>e.isIntersecting)){ap.disconnect();prete(0).then(()=>prete(1))}},{rootMargin:'80% 0px'});ap.observe(z);
- const K=$$('.cran',z),oc=new IntersectionObserver(L=>{if(!z.isConnected)return oc.disconnect();if(!REEL.matches)return;const i=L.filter(e=>e.isIntersecting).map(e=>K.indexOf(e.target));if(i.length)va(Math.max(...i))},{rootMargin:'-50% 0px -49.5% 0px'});K.forEach(e=>oc.observe(e));
+ const K=$$('.cran',z),SUR=new Set,oc=new IntersectionObserver(L=>{if(!z.isConnected)return oc.disconnect();for(const e of L)SUR[e.isIntersecting?'add':'delete'](K.indexOf(e.target));if(!REEL.matches||!SUR.size||SUR.has(cible))return;va([...SUR].sort((a,b)=>Math.abs(a-cible)-Math.abs(b-cible))[0])},{rootMargin:'-50% 0px -49.5% 0px'});K.forEach(e=>oc.observe(e));
  z.addEventListener('click',e=>{const b=e.target.closest('[data-plat]');if(!b)return;const n=+b.dataset.plat,r=z.getBoundingClientRect(),colle=r.top<=1&&r.bottom>=innerHeight-1;va(n);if(REEL.matches)scrollTo({top:scrollY+r.top+n*pas(),behavior:colle||calme?'instant':'smooth'})})}
 /* la page d'une recette : la photo reste, les deux fiches du livre passent devant */
 const grammesDe=q=>+(/^(\d+) g/.exec(q.i[0])||[0,250])[1];
