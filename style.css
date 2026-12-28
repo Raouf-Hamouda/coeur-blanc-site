@@ -708,6 +708,10 @@ body:has(.nuit.rmd) .bar7{background:var(--or);color:var(--n)}body:has(.nuit.rmd
 .s30{grid-template-columns:repeat(2,minmax(0,1fr))}.s0{padding:14px 10px 12px;grid-template-rows:28px 96px auto}.s0 .im img{max-height:96px}.s1{padding:0 8px 12px}.s0 .t{font-size:15.500px}.sq b{font-size:17px}.s30b.la{position:static}.s30b .b{flex:none}
 .mr7{padding:34px var(--m);background-size:104px}.mr8{grid-template-columns:minmax(0,1fr)}.mr9{padding:26px 20px 28px}.mra .b{flex:1}.vm3{grid-template-columns:minmax(0,1fr)}.mr9 .titre{--ft:min(38px,6.100vw)}.vram .titre{--ft:min(38px,5.800vw)}}
 @media(max-width:760px),(max-aspect-ratio:1/1){.sgs li{grid-row:auto;grid-template-rows:none;grid-template-columns:minmax(0,1fr)}.n6 small{min-height:0}.sq .rnd{width:40px}.sq b{font-size:16px}.mra{flex-wrap:wrap}.mra .b{flex:1 1 150px}}
+
+.ds button{grid-template-columns:100%}.ds span{justify-self:center}
+/* page d'un fromage, ordinateur : le bloc d'achat 35 px plus bas ; avec deux choix a faire, autant que l'ecran le permet pour que le bouton reste visible */
+@media(min-width:761px) and (min-aspect-ratio:1/1){.fiche .de>*{translate:0 35px}.fiche .de.plus>*{translate:0 clamp(12px,calc((100svh - 763px)*.3 + 14px),35px)}}
 /* ===== plus leger a peindre ===== */
 .monde.cache7,.grand.cache7{visibility:hidden}
 @media(hover:none){.fr .im i{clip-path:none;opacity:0;transition:opacity .4s ease-out}.fr.vu .im i{clip-path:none;opacity:1}}
