@@ -905,12 +905,23 @@ body:has(.nuit.rmd) .x7{color:var(--n)}body:has(.nuit.rmd) .x7::before{backgroun
 .envies+*{position:relative;z-index:1;background-color:#fff}
 .pied{z-index:1}
 }
+/* panier, voile et menu ouverts : ils touchent le bord, et Safari prolonge leur blanc sous sa barre (un iPhone coupe tout ce qui est colle au ras de cette barre).
+   Fermes, ils sortent vraiment de la page, sinon la couleur reste */
+.hors{display:none!important}
 @media(max-width:760px),(max-aspect-ratio:1/1){
-/* panier, voile et menu descendent plus bas que la barre du telephone */
-.tiroir{height:calc(100dvh + 120px);padding-bottom:120px}
-.voile{inset:0 auto auto 0;width:0;height:0;background:none}
-.voile::before{content:"";position:absolute;left:0;top:0;width:100vw;height:calc(100vh + 40px);height:calc(100lvh + 40px);background:#0f2e3266}
+/* le menu : son blanc est une image, sa fin porte la nuit ; le bord suit ce qui le touche */
+.rayons{background:linear-gradient(#fff,#fff)}
+.rayons .menu-m,.rayons .fr16,.rayons .ray{background-color:#fff}
+.rayons .tousf{background:linear-gradient(var(--n),var(--n))}
 }
+/* pendant que le panier est ouvert, l'heure se pose sur la page assombrie, comme le reste derriere lui */
+.fil8,.sol8{position:fixed;left:0;right:0;height:12px;z-index:61;pointer-events:none}
+.fil8{top:0;background-color:rgba(255,255,255,.004)}
+/* au pied du panier, une ligne blanche sur le blanc de sa barre : c'est toujours elle que Safari lit, et il remplit de blanc sous ses boutons */
+.sol8{bottom:0;background-color:#fff}
+/* et dans la page elle-meme, au meme endroit : si un iPhone ne remplit pas sous sa barre, c'est ce blanc qu'on voit, jamais la page */
+.sous8{position:absolute;left:0;right:0;height:130px;z-index:48;background-color:#fff;pointer-events:none}
+.envies{transition:background-color .5s}
 /* le bouton d'achat des fiches : colle a 12 px du bord, sur un support sans largeur ; dessous, une plaque blanche descend sous la barre du telephone */
 @media(max-width:640px){
 .prend{bottom:calc(12px + env(safe-area-inset-bottom));width:0;margin:4px 0 0;padding:0;background:none;border:0;display:block}
@@ -931,5 +942,6 @@ body:has(.nuit.rmd) .x7{color:var(--n)}body:has(.nuit.rmd) .x7::before{backgroun
 @media(max-width:380px) and (max-height:600px){.bande{--fb:clamp(28px,8.8vw,60px)}}
 .haut>*{transition:opacity .6s}
 .haut.mue>*{opacity:0;transition:none}
-@media(max-width:500px){.rayons{min-height:calc(100dvh - var(--h) + 120px);max-height:calc(100dvh - var(--h) + 120px);padding-bottom:120px}}
+/* a plus de 90 % de l'ecran, Safari garderait la premiere couleur du menu : il commence a 11,5 % du haut, le blanc du dessus est son ombre */
+@media(max-width:500px){.rayons{--hm8:max(var(--h),11.5dvh);top:var(--hm8);min-height:calc(100dvh - var(--hm8));max-height:calc(100dvh - var(--hm8));box-shadow:0 calc(var(--h) - var(--hm8)) 0 0 #fff}}
 @media(min-width:761px) and (max-width:1100px) and (min-aspect-ratio:1/1){.to b{text-wrap:balance}}
