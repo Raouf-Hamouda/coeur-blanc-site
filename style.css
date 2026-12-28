@@ -908,6 +908,8 @@ body:has(.nuit.rmd) .x7{color:var(--n)}body:has(.nuit.rmd) .x7::before{backgroun
 /* panier, voile et menu ouverts : ils touchent le bord, et Safari prolonge leur blanc sous sa barre (un iPhone coupe tout ce qui est colle au ras de cette barre).
    Fermes, ils sortent vraiment de la page, sinon la couleur reste */
 .hors{display:none!important}
+/* le lien du clavier attend au-dessus de la page, la ou l'iPhone montre maintenant la bande de l'heure : il n'existe qu'au clavier */
+.saut:not(:focus){opacity:0;clip-path:inset(50%)}
 @media(max-width:760px),(max-aspect-ratio:1/1){
 /* le menu : son blanc est une image, sa fin porte la nuit ; le bord suit ce qui le touche */
 .rayons{background:linear-gradient(#fff,#fff)}
@@ -945,3 +947,27 @@ body:has(.nuit.rmd) .x7{color:var(--n)}body:has(.nuit.rmd) .x7::before{backgroun
 /* a plus de 90 % de l'ecran, Safari garderait la premiere couleur du menu : il commence a 11,5 % du haut, le blanc du dessus est son ombre */
 @media(max-width:500px){.rayons{--hm8:max(var(--h),11.5dvh);top:var(--hm8);min-height:calc(100dvh - var(--hm8));max-height:calc(100dvh - var(--hm8));box-shadow:0 calc(var(--h) - var(--hm8)) 0 0 #fff}}
 @media(min-width:761px) and (max-width:1100px) and (min-aspect-ratio:1/1){.to b{text-wrap:balance}}
+
+/* quatre packs : une rangee sur grand ecran, deux par deux avant */
+@media(min-width:761px) and (min-aspect-ratio:1/1){
+.packs{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2vw,34px)}
+.v0 .p3{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.3vw,20px)}
+.v0 .p3c{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto;align-content:stretch}
+.v0 .p3c small{grid-row:auto;align-self:start}
+.v0 .p3c .b{grid-row:4;justify-self:stretch;margin-top:14px}
+}
+@media(min-width:761px) and (max-width:1120px) and (min-aspect-ratio:1/1){.packs{grid-template-columns:repeat(2,minmax(0,1fr))}.pk{display:flex}.pk .bx{margin:0 0 20px}}
+/* le prix d'une ligne garde sa place, quel que soit son nombre de chiffres */
+.lp{--pl:6.7em}
+/* la page Ramadan : la boite du soir, puis celle du s'hour, en damier */
+.mr8.sh8{background:#9cc3c2;color:var(--n)}
+.mr8.sh8 .titre{color:var(--n)}
+.mr8.sh8 li{border-color:#1c434838}
+.mr8.sh8 li:last-child{border-bottom-color:#1c434838}
+.mr8.sh8 .b{background:var(--n);color:#fff;border-color:var(--n)}
+.mr9 li i{font-style:normal;opacity:.74}
+@media(min-width:761px) and (min-aspect-ratio:1/1){.mr8.sh8>img{order:2}}
+@media(max-width:760px),(max-aspect-ratio:1/1){.mr8+.mr8{margin-top:22px}}
+@media(max-width:480px){.mr9 li{align-items:center;padding:10px 0}.mr9 li i{display:block;font-size:14.5px;line-height:1.3;margin-top:3px}}
+.pk li.cal8{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:8px 0;color:var(--n)}
+@media(hover:none),(max-width:760px),(max-aspect-ratio:1/1){.pk li.cal8{min-height:46px}}

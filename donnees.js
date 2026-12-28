@@ -24,7 +24,8 @@ const TOUS=Object.keys(FROMAGES);
 const PACKS={
 gourmandise:{n:'Gourmandise',ar:'banna',p:36.2,l:[['ricotta','Ricotta','300 g'],['sardaigne','Sardaigne ail et persil','300 g'],['testouri','Testouri','200 g'],['mozzarella','Mozzarella cerise','250 g'],['','Sicilien','200 g']]},
 sannafa:{n:'Sannafa',ar:'sannafa',p:45.8,l:[['ricotta','Ricotta','300 g'],['rape','Râpé trois fromages','200 g'],['mozzarella','Mozzarella','250 g'],['mozzarella','Mozzarella cerise','250 g'],['beurre','Beurre','200 g'],['smen','Smen','250 g']]},
-shour:{n:'S’hour',ar:'shour',p:11.5,l:[['raieb','Raïeb','2 x 0,5 l'],['yaourt','Yaourt','4 pots'],['ricotta','Ricotta','300 g']]}};
+ram:{n:'Ramadan',ar:'ramadan',p:45.6,ex:1,l:[['lben','Lben','2 x 0,5 l','à la rupture du jeûne'],['gouda','Gouda','300 g','dans la brik'],['testouri','Testouri','200 g','dans le tajine'],['smen','Smen','250 g','dans la chorba'],['ricotta','Ricotta','300 g','avec les dattes'],['beurre','Beurre','200 g','sur la tabouna']]},
+ shour:{n:'S’hour',ar:'shour',p:11.5,l:[['raieb','Raïeb','2 x 0,5 l','bien froid'],['yaourt','Yaourt','4 pots','avec du miel'],['ricotta','Ricotta','300 g','sur le pain chaud']]}};
 /* le menu de la boutique */
 const RAYONS=[['Les packs','#/offres','packs'],['Votre pack','#/offres/votre','votre'],['Carte de fidélité','#/offres/fidelite','fidelite'],['Livraison ou retrait','#/offres/collect','sacs2'],['Fondues et raclettes','#/fromages/fondre','prix'],['Ramadan','#/ramadan','lune'],['Exclusivité','#/fromage/halloumi','set_halloumi']];
 const RECETTES={
