@@ -723,3 +723,30 @@ body:has(.nuit.rmd) .x7{color:var(--n)}body:has(.nuit.rmd) .x7::before{backgroun
 .monde.cache7,.grand.cache7{visibility:hidden}
 @media(hover:none){.fr .im i{clip-path:none;opacity:0;transition:opacity .4s ease-out}.fr.vu .im i{clip-path:none;opacity:1}}
 .omb{filter:drop-shadow(5px 9px 10px rgba(16,34,38,.2))}
+
+/* 28 dec, 17 h : retours du telephone */
+.voile:not(.la){visibility:hidden}.voile{transition:opacity .35s,visibility .35s}.dire:not(.la){visibility:hidden}
+.lp2{align-items:start}.lp2 .nm,.lp2 .px{font-size:19px;font-weight:600;line-height:1.2}
+.of8{display:grid;justify-items:start;gap:14px}.tete .of8 p{margin:0}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+/* rien ne reste colle au bas de l'ecran : Safari ne peint plus sa barre, la page passe dessous */
+.monde{position:relative}
+/* cartes : une seule taille de nom, l'arabe, le francais, le prix et le bouton sur les memes lignes */
+.cp6{display:flex;flex-direction:column}.cp6 .l6{flex:1;grid-template-rows:1fr auto}
+.n6,.fr .n6{align-content:start}
+.n6,.fr .n6{--f8:min(22px,calc(100cqw/7.6));grid-template-rows:calc(var(--f8)*3.55) auto}.n6 .dn,.fr .n6 .dn{align-self:end;font-size:min(var(--f8),calc(100cqw/var(--W)))}
+.n6 .dn>.ar{margin-top:calc(1.75em - var(--as))!important}.n6 .dn>.cbt{margin-top:calc(1.2em - var(--de))!important}
+.n6 small{white-space:nowrap}
+/* packs : le doigt choisit la ligne */
+.lp{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.lp::after{display:none}.lp .pds{transform:none}
+.pk ul:has(.ouvert) .lp:not(.ouvert){opacity:.5}
+/* panier */
+.tiroir .fermer{right:var(--m)}.tiroir .hp{padding-right:calc(var(--m) + 58px)}
+.lp2 .nm,.lp2 .px{font-size:18px}.pa8{display:none}
+.lp2 small{font-size:14.500px}
+.lp2 .det{display:grid;gap:3px;margin-top:3px}.lp2 .det>span{display:flex;justify-content:space-between;gap:12px}.lp2 .det>span>:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tiroir .pb .tn{font-size:14.500px}.tiroir .pb .tv{font-size:23px;font-weight:600}
+}
+@media(max-width:350px){.lp2 .nm,.lp2 .px{font-size:16.500px}.lp2 small{font-size:14px}}
+.nuit .of8 .b{background:var(--or);color:var(--n);border-color:var(--or)}
