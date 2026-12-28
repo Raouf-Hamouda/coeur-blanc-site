@@ -766,3 +766,13 @@ body:has(.nuit.rmd) .x7{color:var(--n)}body:has(.nuit.rmd) .x7::before{backgroun
 @media(hover:hover){.dl8 button:hover svg{scale:1.2}}
 @media(max-width:760px),(max-aspect-ratio:1/1){.lp2 .dp8>.dl8{min-height:34px}.dl8 button{height:34px}}
 @media(prefers-reduced-motion:reduce){.nl8,.dl8 svg,.dl8>span,.dl8 button{transition:none}}
+
+.tiroir .ti.sq{display:block;opacity:1;visibility:visible}.tiroir .ti.kd8{overflow:visible}.ti.kd8 img{display:block;width:100%;height:auto;box-shadow:0 5px 12px -5px rgba(12,38,42,.45)}
+/* la frise du pied : le nom du signe */
+.pied{position:relative}@media(hover:hover){.pied .frise a:hover svg{transform:none}}.frise [data-k8]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:opacity .3s}
+.frise [data-k8] svg{transition:scale .4s cubic-bezier(.3,1.35,.45,1)}.dit8 [data-k8]:not(.la){opacity:.38}.dit8 .la svg{scale:1.28}
+.bu8{position:absolute;left:0;top:0;z-index:6;width:max-content;height:auto;display:block;padding:12px 16px 11px;background:#fff;color:var(--n);box-shadow:0 14px 30px -10px rgba(6,26,29,.6);opacity:0;visibility:hidden;pointer-events:none;transition:translate .34s var(--e),opacity .2s,visibility .2s}
+.bu8.la{opacity:1;visibility:visible}.bu8 .dn{font-size:19px}.bu8 .ar{color:var(--t)}
+.bu8::after{content:"";position:absolute;left:var(--p);bottom:-6px;width:13px;height:13px;margin-left:-6.500px;background:#fff;transform:rotate(45deg)}.bu8.bas::after{bottom:auto;top:-6px}
+@media(hover:none){.bu8.la{pointer-events:auto}}
+@media(prefers-reduced-motion:reduce){.bu8,.frise [data-k8],.frise [data-k8] svg{transition:none}}
