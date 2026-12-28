@@ -5,8 +5,8 @@ const pointu=(c,L,e,po=.62)=>{const n=L.length-1,A=[],Z=[];for(let i=0;i<=n;i++)
 const mSp=(P,n=8)=>{const o=[],g=i=>P[Math.max(0,Math.min(P.length-1,i))];for(let i=0;i<P.length-1;i++){const[a,b,c,d]=[g(i-1),g(i),g(i+1),g(i+2)];for(let k=0;k<n;k++){const t=k/n,u=t*t,v=u*t;o.push([.5*(2*b[0]+(c[0]-a[0])*t+(2*a[0]-5*b[0]+4*c[0]-d[0])*u+(3*b[0]-a[0]-3*c[0]+d[0])*v),.5*(2*b[1]+(c[1]-a[1])*t+(2*a[1]-5*b[1]+4*c[1]-d[1])*u+(3*b[1]-a[1]-3*c[1]+d[1])*v)])}}o.push(P[P.length-1]);return o};
 const mFl=(c,x,y,l,a,e,b=0)=>{const q=Math.cos(a)*l,s=Math.sin(a)*l;feuille(c,x-q,y-s,x+q,y+s,e,b)};
 const TAU=Math.PI*2,D2R=Math.PI/180;
-const P4=f=>{const p=new Path2D;f(p);return p};
-const grille4=(R,dx,dy,f,dec=0)=>{const i0=Math.floor(R[0]/dx)-2,i1=Math.ceil(R[2]/dx)+2,j0=Math.floor(R[1]/dy)-2,j1=Math.ceil(R[3]/dy)+2;for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++)f(i*dx+(dec&&(((j%2)+2)%2)?dx*dec:0),j*dy,i,j)};
+let GR=0,CP=null;const P4=f=>{const p=new Path2D;f(p);if(CP){let a=1e9,b=1e9,c=-1e9,d=-1e9;const n=(x,y)=>{a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);d=Math.max(d,y)},q=(...v)=>{for(let i=0;i<v.length;i+=2)n(v[i],v[i+1])};f({moveTo:q,lineTo:q,quadraticCurveTo:q,bezierCurveTo:q,closePath(){},arc:(x,y,r)=>q(x-r,y-r,x+r,y+r),roundRect:(x,y,w,h)=>q(x,y,x+w,y+h)});CP.set(p,[a,b,c,d,GR])}return p};
+const grille4=(R,dx,dy,f,dec=0)=>{const i0=Math.floor(R[0]/dx)-2,i1=Math.ceil(R[2]/dx)+2,j0=Math.floor(R[1]/dy)-2,j1=Math.ceil(R[3]/dy)+2;for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){GR++;f(i*dx+(dec&&(((j%2)+2)%2)?dx*dec:0),j*dy,i,j)}GR=0};
 const fl4=(x,y,l,a,e,b=0)=>P4(p=>mFl(p,x,y,l,a,e,b));
 const rond4=(x,y,r)=>P4(p=>p.arc(x,y,r,0,7)),arc4=(x,y,r,a,b)=>P4(p=>p.arc(x,y,r,a,b)),sect4=(x,y,r,a,b)=>P4(p=>{p.moveTo(x,y);p.arc(x,y,r,a,b);p.closePath()});
 const goutte4=(x,y,r,a,t=2.15)=>P4(p=>{const c=Math.cos(a),s=Math.sin(a),q=(u,v)=>[x+u*c-v*s,y+u*s+v*c],k=.5523*r;p.moveTo(...q(t*r,0));p.bezierCurveTo(...q(t*r*.62,.06*r),...q(.62*r,r),...q(0,r));p.bezierCurveTo(...q(-k,r),...q(-r,k),...q(-r,0));p.bezierCurveTo(...q(-r,-k),...q(-k,-r),...q(0,-r));p.bezierCurveTo(...q(.62*r,-r),...q(t*r*.62,-.06*r),...q(t*r,0));p.closePath()});
@@ -49,4 +49,10 @@ M5.rape={u:9.2,r:.62,g(R,u,A,B){const h=(i,j,s)=>{const v=Math.sin(i*127.1+j*311
 function motif5(c,W,H,k,{ox=W/2,oy=H/2,s=1,blanc=1,fond,ta,tb}={}){const q=M5[k],co=fond||FOND4[k],u=q.u*s,A=[],B=[],C=[],t=q.rot||0;let R=[-ox,-oy,W-ox,H-oy];if(t){const m=Math.max(Math.hypot(ox,oy),Math.hypot(W-ox,oy),Math.hypot(ox,H-oy),Math.hypot(W-ox,H-oy));R=[-m,-m,m,m]}q.g(R,u,A,B,C);const L=rgb_(co).reduce((a,b)=>a+b)/765,a=vers(co,255,ta??(L<.35?.36:L>.62?.52:.44)),b=vers(co,255,tb??(L<.35?.15:L>.62?.24:.20));
  c.save();c.beginPath();c.rect(0,0,W,H);c.clip();c.fillStyle=co;c.fillRect(0,0,W,H);c.translate(ox,oy);if(t)c.rotate(t);const f=(L_,z)=>{c.fillStyle=z;for(const p of L_)c.fill(p)};if(q.o){c.lineJoin='round';c.lineWidth=u*q.jeu*2;c.strokeStyle=co;for(const[p,z,w]of q.o(R,u)){c.stroke(p);c.fillStyle=w&&blanc?'#fff':z==='A'?a:b;c.fill(p)}}else{f(B,b);f(A,a);f(C,co);if(blanc){f(q.w(u),'#fff');if(q.wc)f(q.wc(u),co)}}c.restore()}
 
+/* le fond presque blanc : seulement des motifs entiers, aucun coupe par un bord ou par une photo */
+motif5.entiers=(c,W,H,k,s,col,X=[])=>{const q=M5[k],t=q.rot||0,w=W/s,h=H/s,m=Math.hypot(w,h)/2,R=t?[-m,-m,m,m]:[-w/2,-h/2,w/2,h/2],A=[],B=[],C=[];CP=new Map;GR=0;let L;
+ if(q.o)L=q.o(R,q.u).map(([p,z])=>[p,z]);else{q.g(R,q.u,A,B,C);L=[...B.map(p=>[p,'B']),...A.map(p=>[p,'A']),...C.map(p=>[p,'A'])]}
+ const G=new Map;let n=0;for(const e of L){const b=CP.get(e[0]);let i=b[4]||'s'+n++;e[2]=i;const cs=Math.cos(t),sn=Math.sin(t);for(const[x,y]of[[b[0],b[1]],[b[2],b[1]],[b[0],b[3]],[b[2],b[3]]]){const px=W/2+(x*cs-y*sn)*s,py=H/2+(x*sn+y*cs)*s,g=G.get(i)||[1e9,1e9,-1e9,-1e9];G.set(i,[Math.min(g[0],px),Math.min(g[1],py),Math.max(g[2],px),Math.max(g[3],py)])}}
+ CP=null;const ok=new Set;for(const[i,g]of G)if(g[0]>4&&g[1]>4&&g[2]<W-4&&g[3]<H-4&&!X.some(x=>g[2]>x[0]-8&&g[0]<x[2]+8&&g[3]>x[1]-8&&g[1]<x[3]+8))ok.add(i);
+ c.save();c.translate(W/2,H/2);c.scale(s,s);if(t)c.rotate(t);c.lineWidth=.24;c.lineJoin='round';const a=vers(FOND4[k],255,col),b=vers(FOND4[k],255,1-(1-col)*.55);for(const[p,z,i]of L)if(ok.has(i)){c.fillStyle='#fff';c.fill(p);c.strokeStyle=z==='A'?a:b;c.stroke(p)}c.restore();return ok.size};
 return motif5})();

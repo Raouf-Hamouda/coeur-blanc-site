@@ -676,7 +676,6 @@ body:has(.nuit.rmd) .bar7{background:var(--or);color:var(--n)}body:has(.nuit.rmd
 /* ===== 28 dec, 15:41 : boutons carres, blocs centres, lignes tenues ===== */
 .l6,.fr .l6{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}.n6 .dn,.fr .n6 .dn{font-size:min(25px,calc(100cqw/var(--W)))}
 .aj7{width:100%;min-height:50px;padding-inline:8px;justify-content:center;text-align:center;white-space:nowrap}.nuit .aj7{background:var(--or);color:var(--n);border-color:var(--or)}.nuit .s2{background:none;color:var(--or);box-shadow:inset 0 0 0 1.500px var(--or)}@media(hover:hover){.nuit .aj7:hover,.nuit .s2:hover{background:#fff;color:var(--n);border-color:#fff}}
-.avec .tous7{display:flex;width:max-content;max-width:100%;margin:clamp(30px,3.4vw,48px) auto 0;justify-content:center}
 .chif{text-align:center}.chif p{margin-inline:auto}
 /* a table : l'image entiere, les signes d'un bord a l'autre, le texte centre, le titre au bout a droite */
 .tab2{grid-template-columns:min(40vw,70svh) minmax(0,1fr);align-items:center}.tab2 .cam img{display:block;width:100%;height:auto;aspect-ratio:7/8;object-fit:cover;object-position:50% 50%}
@@ -703,7 +702,7 @@ body:has(.nuit.rmd) .bar7{background:var(--or);color:var(--n)}body:has(.nuit.rmd
 .mr9{padding:clamp(28px,4vw,64px);display:grid;align-content:center;gap:22px}.mr9 .titre .ar{color:var(--or);filter:none}.mr9 ul{font-size:18px}.mr9 li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid #ffffff2e}.mr9 li:last-child{border-bottom:1px solid #ffffff2e}.mra{display:flex;align-items:center;justify-content:space-between;gap:16px}.mra b{font-size:30px;font-weight:400;white-space:nowrap}.mr9 .b{background:var(--or);color:var(--n);border-color:var(--or)}
 .vm3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:24px}.vm3 .b{justify-content:center;text-align:center;padding-inline:8px}
 @media(max-width:1100px){.s30{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media(max-width:760px),(max-aspect-ratio:1/1){.l6,.fr .l6{gap:11px}.n6 .dn,.fr .n6 .dn{font-size:min(22px,calc(100cqw/var(--W)))}.aj7{min-height:48px;font-size:15px}.avec .tous7{width:100%;order:2}
+@media(max-width:760px),(max-aspect-ratio:1/1){.l6,.fr .l6{gap:11px}.n6 .dn,.fr .n6 .dn{font-size:min(22px,calc(100cqw/var(--W)))}.aj7{min-height:48px;font-size:15px}
 .tab2{grid-template-columns:minmax(0,1fr)}.tab2 .tx{display:contents}.tab2 .cam{margin:0}.tab2 .cam img{aspect-ratio:7/8}.tab2 .titre{justify-self:end}.sgs,.sgs[data-n]{display:flex;flex-wrap:wrap;gap:22px 0}.dxx{grid-template-columns:minmax(0,1fr);gap:24px}.tab2 .tx>.b{width:100%}
 .s30{grid-template-columns:repeat(2,minmax(0,1fr))}.s0{padding:14px 10px 12px;grid-template-rows:28px 96px auto}.s0 .im img{max-height:96px}.s1{padding:0 8px 12px}.s0 .t{font-size:15.500px}.sq b{font-size:17px}.s30b.la{position:static}.s30b .b{flex:none}
 .mr7{padding:34px var(--m);background-size:104px}.mr8{grid-template-columns:minmax(0,1fr)}.mr9{padding:26px 20px 28px}.mra .b{flex:1}.vm3{grid-template-columns:minmax(0,1fr)}.mr9 .titre{--ft:min(38px,6.100vw)}.vram .titre{--ft:min(38px,5.800vw)}}
@@ -712,6 +711,14 @@ body:has(.nuit.rmd) .bar7{background:var(--or);color:var(--n)}body:has(.nuit.rmd
 .ds button{grid-template-columns:100%}.ds span{justify-self:center}
 /* page d'un fromage, ordinateur : le bloc d'achat 35 px plus bas ; avec deux choix a faire, autant que l'ecran le permet pour que le bouton reste visible */
 @media(min-width:761px) and (min-aspect-ratio:1/1){.fiche .de>*{translate:0 35px}.fiche .de.plus>*{translate:0 clamp(12px,calc((100svh - 763px)*.3 + 14px),35px)}}
+/* "va bien avec" a droite, sur toutes les pages ; "a table" 20 px vers la gauche */
+.avec .titre{margin-left:auto}@media(max-width:760px),(max-aspect-ratio:1/1){.avec .titre{align-self:flex-end}}@media(min-width:761px) and (min-aspect-ratio:1/1){.tab2 .titre{margin-right:20px}}
+.li7,.chif.li7{background-repeat:no-repeat;background-position:0 0;background-size:100% 100%}
+/* panier : les titres a droite, au bord des prix */
+.tiroir .tt{justify-items:end}.tiroir .hp{justify-content:stretch}.tiroir[data-e="2"] .tt,.tiroir[data-e="3"] .tt{padding-left:44px}.cvb{display:grid}.cvb>.dn{justify-self:end}
+/* la croix de la barre "voir le panier" */
+.bar7{padding-right:58px!important}.x7{position:fixed;z-index:39;right:var(--m);bottom:calc(10px + env(safe-area-inset-bottom));height:58px;padding:0;border:0;background:none;-webkit-tap-highlight-color:transparent;display:grid;place-items:center;width:52px;color:#fff;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}.x7::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:1px;background:#ffffff40}.x7 svg{width:20px;height:20px;transition:scale .15s}.x7:active svg{scale:.82}.x7.la{opacity:1;visibility:visible;transition-delay:.28s,.28s}
+body:has(.nuit.rmd) .x7{color:var(--n)}body:has(.nuit.rmd) .x7::before{background:#12353a40}
 /* ===== plus leger a peindre ===== */
 .monde.cache7,.grand.cache7{visibility:hidden}
 @media(hover:none){.fr .im i{clip-path:none;opacity:0;transition:opacity .4s ease-out}.fr.vu .im i{clip-path:none;opacity:1}}
