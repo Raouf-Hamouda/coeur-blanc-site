@@ -825,3 +825,111 @@ body:has(.nuit.rmd) .x7{color:var(--n)}body:has(.nuit.rmd) .x7::before{backgroun
 .rct2 .ph:has([src*=brik]){-webkit-mask-image:linear-gradient(#000 92%,#0000);mask-image:linear-gradient(#000 92%,#0000)}
 .rct2 .ph:has([src*=brik]) img{top:calc(58px - .430*var(--k))}
 }
+
+/* ===== 28 dec : deuxieme passage ===== */
+/* a table : raieb, lben, yaourt et rape entiers, dans le meme cadre que les douze autres */
+.tab2 .cam.sansc{align-self:center}
+.tab2 .cam.sansc .assiette{height:auto;min-height:0;aspect-ratio:7/8}
+.tab2 .cam.sansc .pl,.tab2 .cam.sansc .pl.deb{left:50%;top:50%;width:76%;height:66%;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:50% 50%}
+.tab2 .cam.sansc .pl:not(.deb){height:58%;width:72%}
+/* va bien avec : rien ne depasse sous l'arche, le nom tient dans sa colonne */
+.av .ni .fo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12%;background:#fff}
+/* ramadan : le calendrier entier, jamais coupe */
+.duo .ph.p6 img{object-position:22.750% 50%}
+@supports(width:1cqw){
+.duo>.ph.p6{container-type:size}
+.duo>.ph.p6 img{--iw:max(166.700cqw,160cqh);inset:auto;width:var(--iw);max-width:none;height:auto;aspect-ratio:1900/1188;left:calc(50cqw - .391*var(--iw));top:calc(50cqh - .3117*var(--iw))}
+}
+.lp2 .dp8>.dl8:has([aria-label^=Remettre])>span{opacity:.6}
+.pied{box-shadow:0 3px 0 var(--n)}
+.sert.s2.seul{justify-content:flex-end}
+@media(hover:hover){.pk ul:hover .lp:not(:hover){opacity:.62}}
+@media(min-width:761px) and (min-aspect-ratio:1/1){
+.duo>.ph.p6{min-height:min(92svh,820px,55vw)}
+.p3c{column-gap:14px}
+.p3c .dn{font-size:clamp(14.500px,1.250vw,18.200px)}
+}
+@media(min-width:761px) and (max-width:1240px) and (min-aspect-ratio:1/1){
+.grille{grid-template-columns:repeat(4,minmax(0,1fr))}
+.vm3{grid-template-columns:1.350fr 1fr 1fr}
+.regl .fo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0}
+.regl .choix .sg{flex-direction:column;justify-content:center;gap:6px;min-height:60px;padding:7px 0 6px;font-size:14px;line-height:1.1;white-space:normal;text-align:center}
+.regl .choix .sg svg{margin:0;width:19px;height:19px}
+}
+@media(min-width:761px) and (max-width:1100px) and (min-aspect-ratio:1/1){
+.vs2 button{font-size:12.800px;letter-spacing:-.01em}
+.regl .choix .sg{font-size:13.200px}
+}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+/* panier : le titre s'arrete avant la croix */
+.tiroir .hp{padding-left:calc(var(--m) + 34px)}
+.tiroir[data-e="2"] .tt,.tiroir[data-e="3"] .tt{padding-left:0}
+.lp2 .dp8>.dl8{min-height:40px}
+.dl8 button{height:40px}
+.pk ul:has(.ouvert) .lp:not(.ouvert){opacity:.74}
+.av .li{container-type:inline-size}
+.av .li .dn{font-size:min(1em,calc(100cqw/var(--W)))}
+/* a table : le francais de chaque rangee commence sur la meme ligne */
+.sgs,.sgs[data-n]{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:auto;grid-auto-flow:row;gap:0}
+.sgs li,.sgs[data-n] li{display:grid;grid-column:span 2;grid-row:span 3;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);padding:0 4px}
+.sgs[data-n='4'] li,.sgs[data-n='2'] li{grid-column:span 3}
+.sgs[data-n='5'] li:nth-child(4){grid-column:2/4}
+.sgs[data-n='5'] li:nth-child(5){grid-column:4/6}
+.sgs li:nth-child(n+4),.sgs[data-n='4'] li:nth-child(3){margin-top:22px}
+/* accueil : le titre au-dessus du coeur, plus dessus */
+.bande{--fb:clamp(28px,8.200vw,60px);--w:max(min(100vw,var(--H) - 114px - 3.460*var(--fb)),56vw)}
+.bande picture img{top:min(0px,calc(.5*var(--H) + 1.730*var(--fb) - 27px - .8824*var(--w)))}
+.rmd .ciel .titre{--ft:clamp(28px,9vw,66px);font-size:min(var(--ft),calc((100vw - 2*var(--m))/var(--W)))}
+.duo>.ph.p6{min-height:0}
+.ca9 .g9{aspect-ratio:.960;object-position:22.750% 50%}
+}
+@media(min-width:600px) and (max-aspect-ratio:1/1){.ca9 .g9{aspect-ratio:1.600;object-position:50% 50%}}
+@media(max-width:359px){.lp2 .nm,.lp2 .px{font-size:15.800px;letter-spacing:-.005em}}
+
+/* ===== 28 dec : plein ecran sur telephone, rien de colle au bord bas ===== */
+#corps{position:relative;z-index:0;background:#fff}
+::view-transition{background-color:#fff}
+/* menu transparent : une trace de fond, pour que Safari donne au bord du haut la couleur du corps */
+.haut:not(.plein){background-color:rgba(255,255,255,.004)}
+.socle7{position:fixed;left:0;bottom:0;width:0;height:0;z-index:38}
+.socle7 .bar7{position:absolute;right:auto;width:calc(100vw - 2*var(--m))}
+.socle7 .x7{position:absolute;right:auto;left:calc(100vw - var(--m) - 52px)}
+@media(max-width:760px),(max-aspect-ratio:1/1),(hover:none){
+.passage{height:calc(100vh + 40px);height:calc(100lvh + 40px)}
+.passage>svg{width:calc(48vh + 19px);width:calc((100lvh + 40px)*.4795)}
+}
+@media (min-height:420px) and (hover:none),(min-height:420px) and (max-width:760px),(min-height:420px) and (max-aspect-ratio:1/1){
+/* l'ecran des recettes depasse sous le bord : la suite recouvre ce qui depasse */
+.envies{height:calc(100vh + 120px + var(--ct)*var(--pas));height:calc(100lvh + 120px + var(--ct)*var(--pas));margin-bottom:-120px}
+.envies .ecran{height:calc(100vh + 120px);height:calc(100lvh + 120px)}
+.envies+*{position:relative;z-index:1;background-color:#fff}
+.pied{z-index:1}
+}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+/* panier, voile et menu descendent plus bas que la barre du telephone */
+.tiroir{height:calc(100dvh + 120px);padding-bottom:120px}
+.voile{inset:0 auto auto 0;width:0;height:0;background:none}
+.voile::before{content:"";position:absolute;left:0;top:0;width:100vw;height:calc(100vh + 40px);height:calc(100lvh + 40px);background:#0f2e3266}
+}
+/* le bouton d'achat des fiches : colle a 12 px du bord, sur un support sans largeur ; dessous, une plaque blanche descend sous la barre du telephone */
+@media(max-width:640px){
+.prend{bottom:calc(12px + env(safe-area-inset-bottom));width:0;margin:4px 0 0;padding:0;background:none;border:0;display:block}
+.prend .b{position:relative;width:calc(100vw - 2*var(--m))}
+.prend::before{content:"";position:absolute;left:calc(-1*var(--m));top:-15px;width:100vw;height:205px;background:linear-gradient(rgba(255,255,255,0),#fff 12px);opacity:0;pointer-events:none;transition:opacity .22s}
+.prend.colle::before{opacity:1}
+}
+/* petit ecran (556 px vus dans Safari) : l'image un peu moins haute, les poids tiennent au-dessus du bouton */
+@media(max-width:430px) and (max-height:600px){.fiche .mo{--hm:clamp(214px,max(40svh,62vw),88vw)}}
+/* bouteilles et bocal : le bouchon reste sous le mot Panier */
+@media(max-width:430px){.fiche[style*="--dy"] .mo>picture img{top:max(calc(var(--hm) - 50vw + 9px),calc(32.600vw + 43px))}}
+@media(max-width:760px),(max-aspect-ratio:1/1){.v0 .vt{display:flex;justify-content:center;text-align:center}}
+/* panier : les conseils se rangent sous leur titre, a droite ; plus rien a conseiller = plus de titre */
+.co>:first-child{grid-column-start:var(--d,1)}
+.cvb:has(.co:empty){display:none}
+.cj small{font-size:12px;bottom:-2px}
+/* tres petit ecran : l'arche de la famille reste sous le titre */
+@media(max-width:380px) and (max-height:600px){.bande{--fb:clamp(28px,8.8vw,60px)}}
+.haut>*{transition:opacity .6s}
+.haut.mue>*{opacity:0;transition:none}
+@media(max-width:500px){.rayons{min-height:calc(100dvh - var(--h) + 120px);max-height:calc(100dvh - var(--h) + 120px);padding-bottom:120px}}
+@media(min-width:761px) and (max-width:1100px) and (min-aspect-ratio:1/1){.to b{text-wrap:balance}}
