@@ -271,10 +271,10 @@ function monteVue(z,n,att,sens){const po=(e,i,y=22)=>e.animate([{opacity:0,trans
  else $('.cvb>.dn',z)&&po($('.cvb>.dn',z),4,12)}
 const non=(m,s)=>{const T=$('.tiroir'),e=$('.err',T),q=$(s,T);e.textContent=m;if(!calme)e.animate([0,-7,6,-4,2,0].map(x=>({transform:`translateX(${x}px)`})),{duration:360});const l=q?.closest('label');if(l){l.classList.add('non');q.focus({preventScroll:false})}else q?.scrollIntoView({block:'nearest',behavior:calme?'instant':'smooth'})};
 function suite(){const T=$('.tiroir');$('.err',T).textContent='';
- if(ETAPE===1){ETAPE=2;return panier(1)}
- if(ETAPE===2){if(!BR.mode)return non('Choisissez la livraison ou le retrait.','.lv');if(!BR.jour||BR.jour<cle(jourDe(2)))return non('Choisissez un jour.','.cal');ETAPE=3;panier(1);if(!TELP.matches)setTimeout(()=>$('.lc:not(.part) input',T)?.focus({preventScroll:true}),420);return}
+ if(ETAPE===1){ETAPE=2;avance8();return panier(1)}
+ if(ETAPE===2){if(!BR.mode)return non('Choisissez la livraison ou le retrait.','.lv');if(!BR.jour||BR.jour<cle(jourDe(2)))return non('Choisissez un jour.','.cal');ETAPE=3;avance8();panier(1);if(!TELP.matches)setTimeout(()=>$('.lc:not(.part) input',T)?.focus({preventScroll:true}),420);return}
  const n=(BR.n||'').trim(),t=(BR.t||'').replace(/[^\d+]/g,'');if(!n)return non('Indiquez votre nom.','[name=n]');if(t.replace(/^(\+|00)?216/,'').length!==8)return non('Le numéro doit avoir 8 chiffres.','[name=t]');if(BR.mode==='livraison'&&(BR.adr||'').trim().length<5)return non('Indiquez votre adresse.','[name=adr]');
- BR.r=BR.r||String(100+Math.floor(Math.random()*900));garde();CMD={mode:BR.mode,jour:BR.jour,n,t,adr:(BR.adr||'').trim(),rep:(BR.rep||'').trim(),r:BR.r,art:PAN.map(a=>({...a})),env:false};ecrit('cb_commande',CMD);ETAPE=4;panier(1);setTimeout(()=>balance(1.1),520)}
+ BR.r=BR.r||String(100+Math.floor(Math.random()*900));garde();CMD={mode:BR.mode,jour:BR.jour,n,t,adr:(BR.adr||'').trim(),rep:(BR.rep||'').trim(),r:BR.r,art:PAN.map(a=>({...a})),env:false};ecrit('cb_commande',CMD);ETAPE=4;avance8();panier(1);setTimeout(()=>balance(1.1),520)}
 /* ---------- ajouter sans quitter la page : l'image vole au panier, le bouton se coche, la barre monte sous le pouce ---------- */
 const BAR7=document.createElement('button');BAR7.type='button';BAR7.className='bar7';BAR7.dataset.panier='';BAR7.inert=true;BAR7.innerHTML='<i></i><span>Voir le panier</span><b></b>';
 const DIT7=document.createElement('div');DIT7.className='dit7';DIT7.setAttribute('role','status');
@@ -299,7 +299,7 @@ let DOIGT7=null;const ech7=b=>parseFloat(getComputedStyle(b).scale)||1;
 addEventListener('pointerdown',e=>{if(calme||e.button||!Element.prototype.animate)return;const b=e.target.closest?.('button:not(.cx):not(.vd),.b');if(!b||b.disabled)return;const s=ech7(b),w=b.offsetWidth||200;DOIGT7={b,s,a:b.animate({scale:[s,s*(1-Math.min(.09,7/w))]},{duration:80,easing:'ease-out',fill:'forwards'})}},{passive:true});
 const lache7=()=>{const d=DOIGT7;if(!d)return;DOIGT7=null;d.a.finished.then(()=>{const c=ech7(d.b);d.b.animate({scale:[c,d.s]},{duration:360,easing:'cubic-bezier(.25,1.7,.45,1)'});d.a.cancel()},()=>{})};
 addEventListener('pointerup',lache7,{passive:true});addEventListener('pointercancel',lache7,{passive:true});
-let avantF=null;function ouvrePanier(){ETAPE=1;OTE=null;SEM=BR.jour?borne(Math.floor((enDate(BR.jour)-lundi(0))/864e5/28),0,3):0;const T=$('.tiroir'),la=T.classList.contains('la');if(la)return panier(1);avantF=document.activeElement;entre8();pose8();T.classList.add('la');T.setAttribute('aria-hidden','false');$('.voile').classList.add('la');barre();panier(1,true);setTimeout(()=>$('.fermer',T)?.focus({preventScroll:true}),60)}
+let avantF=null;function ouvrePanier(){ETAPE=1;OTE=null;SEM=BR.jour?borne(Math.floor((enDate(BR.jour)-lundi(0))/864e5/28),0,3):0;const T=$('.tiroir'),la=T.classList.contains('la');if(la)return RET8>1?history.go(1-RET8):panier(1);avantF=document.activeElement;entre8();pose8();T.classList.add('la');T.setAttribute('aria-hidden','false');$('.voile').classList.add('la');barre();panier(1,true);setTimeout(()=>$('.fermer',T)?.focus({preventScroll:true}),60)}
 function fermePanier(){const T=$('.tiroir');if(!T.classList.contains('la'))return;T.classList.remove('la');T.setAttribute('aria-hidden','true');$('.voile').classList.remove('la');barre();avantF?.focus?.({preventScroll:true});sort8();leve8()}
 $('.tiroir').addEventListener('click',e=>{const T=$('.tiroir'),q=s=>e.target.closest(s);if(q('.fermer')||q('a[href^="#/"]'))return fermePanier();
  if(e.target.matches('.tiroir,.lc,.hp,.titre,.tt,.tq,.vues')&&!TELP.matches){const p=$('.arcT path',T),m=p.getScreenCTM().inverse(),o=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);if(o.x<218&&!p.isPointInFill(o))return fermePanier()}
@@ -314,8 +314,8 @@ $('.tiroir').addEventListener('click',e=>{const T=$('.tiroir'),q=s=>e.target.clo
  if(b=q('[data-sem]')){const d=+b.dataset.sem,s=borne(SEM+d,0,3);if(s===SEM)return;SEM=s;return changeMois($('.lc:not(.part)',T),d)}
  if(b=q('[data-jour]')){BR.jour=b.dataset.jour;garde();$('.err',T).textContent='';posejour($('.lc:not(.part)',T));majFiche();return balance(.5)}
  if(q('[data-suite]'))return suite();
- if(q('[data-retour]')){ETAPE=Math.max(1,ETAPE-1);return panier(-1)}
- if(q('[data-voir]')){ETAPE=4;return panier(1)}
+ if(q('[data-retour]')){if(RET8>1)return history.back();ETAPE=Math.max(1,ETAPE-1);return panier(-1)}
+ if(q('[data-voir]')){ETAPE=4;avance8();return panier(1)}
  if(q('[data-sms]')){CMD.env=true;ecrit('cb_commande',CMD);PAN=[];ecrit('cb_panier',PAN);delete BR.r;garde();compte();setTimeout(()=>{T.dataset.e='x';panier(1)},700);return}
  if(q('[data-fini]'))return fermePanier();
  if(q('[data-copie]'))navigator.clipboard.writeText(message(CMD)).then(()=>dire('Message copié'),()=>{const r=document.createRange();r.selectNodeContents($('.msg',T));getSelection().removeAllRanges();getSelection().addRange(r);dire('Le message est sélectionné, copiez-le')})});
@@ -330,12 +330,17 @@ function ouvreMenu(b){const z=$('#rayons');menu();z.hidden=false;z.scrollTop=0;i
 function fermeMenu(){const z=$('#rayons');if(z.hidden)return;z.hidden=true;$$('[data-menu],[data-burger]').forEach(b=>b.setAttribute('aria-expanded','false'));$('.haut').classList.remove('ouvert');defile();leve8();if(DGT8.matches&&!OUV8){SOUS8.remove();relit8()}}
 $$('[data-menu],[data-burger]').forEach(b=>b.onclick=()=>$('#rayons').hidden?ouvreMenu(b):fermeMenu());$('[data-panier]').onclick=()=>{fermeMenu();ouvrePanier()};
 $('#rayons').addEventListener('click',e=>{if(e.target.closest('a'))fermeMenu()});addEventListener('keydown',e=>{if(e.key==='Escape'){fermePanier();fermeMenu()}});document.addEventListener('pointerdown',e=>{if(!$('#rayons').hidden&&!e.target.closest('#rayons,.haut'))fermeMenu()});
-/* ---------- le bouton retour ferme le panier ou le menu ---------- */
-let RET8=false;
-const pose8=()=>{if(RET8)return;RET8=true;history.pushState({o8:1},'')},
-leve8=()=>{if(RET8)setTimeout(()=>{if(!RET8||menuOuvert())return;RET8=false;if(history.state?.o8)history.back()},30)};
+/* ---------- le bouton retour : une etape en arriere, puis il ferme le panier ou le menu ---------- */
+let RET8=0;
+const pose8=()=>{if(RET8)return;RET8=1;history.pushState({o8:1,e:1},'')},
+avance8=()=>{if(RET8)history.pushState({o8:++RET8,e:ETAPE},'')},
+leve8=()=>{if(RET8)setTimeout(()=>{if(!RET8||menuOuvert())return;const n=history.state?.o8||0;RET8=0;if(n)history.go(-n)},30)};
 if(history.state?.o8)history.replaceState(null,'');
-addEventListener('popstate',e=>{if(e.state?.o8){if(!menuOuvert())history.back();return}if(!RET8)return;RET8=false;fermePanier();fermeMenu()});
+addEventListener('popstate',e=>{const n=e.state?.o8||0;
+ if(!menuOuvert()){RET8=0;if(n)history.go(-n);return}
+ if(n>RET8)return history.go(RET8-n);
+ RET8=n;if(n&&!(ETAPE===4&&CMD?.env)){ETAPE=e.state.e||1;return panier(-1)}
+ fermePanier();fermeMenu()});
 /* ---------- la page passe sous l'heure et sous la barre du telephone ----------
    Safari peint une bande unie en bas des qu'une chose collee touche ce bord, et la garde jusqu'a la fin de la page : rien n'y touche.
    En haut, et apres le pied, il montre la couleur du corps : elle suit l'image d'ouverture, puis le pied */
