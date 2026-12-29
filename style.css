@@ -388,7 +388,7 @@ h1,h2,h3,.phr{text-wrap:balance}p{text-wrap:pretty}
 
 /* ===== le panier, 28 dec : la courbe a gauche, la fiche percee a droite, tout ce qui bouge glisse ===== */
 .tiroir{position:fixed;inset:0 0 0 auto;z-index:50;color:var(--n);visibility:hidden;display:grid;overflow:hidden;isolation:isolate;overscroll-behavior:contain;font-size:16px}
-.tiroir.la{visibility:visible}.tiroir::before{content:"";position:absolute;background:#fff;z-index:-2}
+.tiroir.la,.tiroir.va9{visibility:visible}.tiroir::before{content:"";position:absolute;background:#fff;z-index:-2}
 .tiroir h2,.tiroir h3,.tiroir p,.tiroir ul{margin:0}.tiroir ul{list-style:none;padding:0}
 .arcT,.arcP{position:absolute;pointer-events:none;max-width:none;z-index:-1}
 .tiroir .hp{position:relative;display:grid;align-items:end;z-index:3}
@@ -467,7 +467,7 @@ h1,h2,h3,.phr{text-wrap:balance}p{text-wrap:pretty}
 
 /* sur un ordinateur : la courbe entre par la droite, la fiche pend du haut de l'ecran */
 @media(min-width:761px) and (min-aspect-ratio:1/1){
-.tiroir{--ax:calc(100svh*.4795);--lg:calc(100svh*.372);--fw:clamp(300px,27vw,380px);width:max(min(calc(900px + var(--lg)),calc(100vw - 12px)),min(calc(730px + var(--lg)),100vw));grid-template-columns:minmax(0,1fr) var(--fw);grid-template-rows:auto minmax(0,1fr) auto;transform:translateX(101%);transition:transform .46s cubic-bezier(.65,0,.35,1),visibility 0s .46s}.tiroir.la{transform:none;transition:transform .66s cubic-bezier(.65,0,.35,1),visibility 0s}
+.tiroir{--ax:calc(100svh*.4795);--lg:calc(100svh*.372);--fw:clamp(300px,27vw,380px);width:max(min(calc(900px + var(--lg)),calc(100vw - 12px)),min(calc(730px + var(--lg)),100vw));grid-template-columns:minmax(0,1fr) var(--fw);grid-template-rows:auto minmax(0,1fr) auto;transform:translateX(101%);transition:transform .46s cubic-bezier(.32,.72,0,1),visibility 0s .46s}.tiroir.la{transition:visibility 0s}.tiroir.va9{transform:none;transition:transform .64s cubic-bezier(.32,.72,0,1),visibility 0s}
 .tiroir::before{inset:0 0 0 calc(var(--ax) - 2px)}.arcT{left:0;top:0;height:100%;width:var(--ax)}.arcP{display:none}
 .tiroir .hp{grid-area:1/1/2/3;min-height:clamp(100px,16svh,132px);padding:0 calc(var(--fw) + 32px) 12px var(--lg);pointer-events:none}.tiroir .hp>*{pointer-events:auto}.tiroir .hp .titre.dn{font-size:min(clamp(24px,3.900svh,32px),calc((100vw - var(--lg) - var(--fw) - 80px)/var(--W)))}.tiroir .fermer{right:14px;top:14px}
 .tiroir .re{left:calc(var(--lg) - 14px);bottom:calc(14px - 8px)}.tiroir[data-e="2"] .tt,.tiroir[data-e="3"] .tt{padding-left:44px}
@@ -481,7 +481,7 @@ h1,h2,h3,.phr{text-wrap:balance}p{text-wrap:pretty}
 
 /* sur un telephone : la courbe monte du bas, une chose a la fois */
 @media(max-width:760px),(max-aspect-ratio:1/1){
-.tiroir{--ap:clamp(54px,15.500vw,92px);left:0;width:100%;height:100dvh;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;transform:translateY(102%);transition:transform .46s cubic-bezier(.65,0,.35,1),visibility 0s .46s}.tiroir.la{transform:none;transition:transform .62s cubic-bezier(.65,0,.35,1),visibility 0s}
+.tiroir{--ap:clamp(54px,15.500vw,92px);left:0;width:100%;height:100dvh;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;transform:translateY(102%);transition:transform .46s cubic-bezier(.32,.72,0,1),visibility 0s .46s}.tiroir.la{transition:visibility 0s}.tiroir.va9{transform:none;transition:transform .6s cubic-bezier(.32,.72,0,1),visibility 0s}
 .tiroir::before{inset:calc(var(--ap) - 1px) 0 0}.arcT{display:none}.arcP{left:0;top:0;width:100%;height:var(--ap)}
 .tiroir .hp{padding:0 64px 12px;min-height:calc(var(--ap)*.62 + clamp(74px,22vw,96px));justify-content:center}.tiroir .tt{justify-items:center}.tiroir .hp .titre.dn{font-size:min(clamp(19px,5.600vw,26px),calc((100vw - 136px)/var(--W)))}.tiroir .fermer{right:calc(var(--m) - 10px);bottom:10px}.tiroir .re{left:calc(var(--m) - 14px);bottom:10px}
 .tiroir .lc{padding:8px var(--m) 24px}.tiroir .fcol{display:none}
@@ -653,7 +653,7 @@ h1,h2,h3,.phr{text-wrap:balance}p{text-wrap:pretty}
 .dit7{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .bar7{position:fixed;z-index:38;left:var(--m);right:var(--m);bottom:calc(10px + env(safe-area-inset-bottom));display:none;align-items:center;gap:12px;min-height:58px;padding:0 20px 0 14px;border:0;background:var(--n);color:#fff;font:500 17px/1.2 Alex,sans-serif;text-align:left;box-shadow:0 12px 26px -8px rgba(12,38,42,.55),0 0 0 1px #ffffff24;transform:translateY(calc(100% + 30px + env(safe-area-inset-bottom)));transition:transform .5s cubic-bezier(.2,.9,.25,1),visibility 0s .5s;visibility:hidden;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .bar7 i{flex:none;display:grid;place-items:center;min-width:32px;height:32px;padding:0 8px;border-radius:16px;background:#fff;color:var(--n);font-style:normal;font-weight:600;font-size:15.5px;font-variant-numeric:tabular-nums}.bar7 span{flex:1}.bar7 b{font-weight:500;font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}.bar7.la{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,.9,.25,1),visibility 0s}.bar7.la:active{transform:scale(.985);transition-duration:.12s}
-body:has(.nuit.rmd) .bar7{background:var(--or);color:var(--n)}body:has(.nuit.rmd) .bar7 i{background:var(--n);color:#fff}
+body.rm9 .bar7{background:var(--or);color:var(--n)}body.rm9 .bar7 i{background:var(--n);color:#fff}
 @media(max-width:760px),(max-aspect-ratio:1/1){.bar7{display:flex}.a7 .pied{padding-bottom:calc(88px + env(safe-area-inset-bottom))}.fr .l6{margin-top:10px}.fr .n6 .dn{font-size:min(22px,calc((100cqw - 56px)/var(--W)))}}
 @media(prefers-reduced-motion:reduce){.bar7,.pl5 svg *{transition:none}.pl5.ok::after{animation:none}}
 @media(max-width:360px){.bar7{gap:10px;padding:0 14px 0 12px;font-size:15px}.bar7 span{white-space:nowrap}.bar7 b{font-size:17px}}
@@ -717,7 +717,7 @@ body:has(.nuit.rmd) .bar7{background:var(--or);color:var(--n)}body:has(.nuit.rmd
 .tiroir .tt{justify-items:end}.tiroir .hp{justify-content:stretch}.tiroir[data-e="2"] .tt,.tiroir[data-e="3"] .tt{padding-left:44px}.cvb{display:grid}.cvb>.dn{justify-self:end}
 /* la croix de la barre "voir le panier" */
 .bar7{padding-right:58px!important}.x7{position:fixed;z-index:39;right:var(--m);bottom:calc(10px + env(safe-area-inset-bottom));height:58px;padding:0;border:0;background:none;-webkit-tap-highlight-color:transparent;display:grid;place-items:center;width:52px;color:#fff;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}.x7::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:1px;background:#ffffff40}.x7 svg{width:20px;height:20px;transition:scale .15s}.x7:active svg{scale:.82}.x7.la{opacity:1;visibility:visible;transition-delay:.28s,.28s}
-body:has(.nuit.rmd) .x7{color:var(--n)}body:has(.nuit.rmd) .x7::before{background:#12353a40}
+body.rm9 .x7{color:var(--n)}body.rm9 .x7::before{background:#12353a40}
 /* ===== plus leger a peindre ===== */
 .monde.cache7,.grand.cache7{visibility:hidden}
 @media(hover:none){.fr .im i{clip-path:none;opacity:0;transition:opacity .4s ease-out}.fr.vu .im i{clip-path:none;opacity:1}}
@@ -970,3 +970,103 @@ body:has(.nuit.rmd) .x7{color:var(--n)}body:has(.nuit.rmd) .x7::before{backgroun
 @media(max-width:480px){.mr9 li{align-items:center;padding:10px 0}.mr9 li i{display:block;font-size:14.5px;line-height:1.3;margin-top:3px}}
 .pk li.cal8{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:8px 0;color:var(--n)}
 @media(hover:none),(max-width:760px),(max-aspect-ratio:1/1){.pk li.cal8{min-height:46px}}
+
+/* ===== 28 dec : comment il est fait, et le mot de la fromagerie ===== */
+.fab8{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,330px);align-items:center;gap:clamp(28px,4.400vw,72px);background:#fff;color:var(--n)}
+.fab8 .titre{--ft:clamp(24px,2.150vw,34px);margin:0}
+.fab8 .sgs{margin:0;padding:0;border:0;justify-content:center;grid-template-columns:repeat(var(--nb,5),minmax(0,136px))}
+.fab8 .sgs svg{width:clamp(52px,4.400vw,66px);height:auto;color:var(--t)}
+.sgs[data-n='1']{--nb:1}.sgs[data-n='7']{--nb:7}
+.par8{font-size:15.500px;line-height:1.500;border-left:1.500px solid #1c434826;padding-left:clamp(20px,2.200vw,34px)}
+.par8 .dd8{font-weight:500;margin-bottom:12px}.par8 p{text-wrap:balance}.par8 [lang=ar]{text-align:left;font-weight:500;font-size:17px}
+.nv8{animation:nv8 .5s var(--e) both}@keyframes nv8{from{opacity:0;transform:translateY(10px) scale(.86)}}
+.dxx.un8{grid-template-columns:minmax(0,1fr)}
+@media(min-width:761px) and (max-width:1180px){.fab8{grid-template-columns:minmax(0,1fr) minmax(0,300px)}.fab8 .titre{grid-column:1/-1}}
+@media(max-width:760px),(max-aspect-ratio:1/1){.fab8{grid-template-columns:minmax(0,1fr);gap:26px}.fab8 .titre{--ft:clamp(20px,6.300vw,30px)}.fab8 .sgs,.fab8 .sgs[data-n]{grid-template-columns:repeat(6,minmax(0,1fr));justify-content:stretch}.fab8 .sgs svg{width:54px}.fab8 .sgs{order:0}
+.sgs[data-n='1'] li{grid-column:1/-1!important}.fab8 .sgs[data-n='4'] li{grid-column:span 3}
+.par8{border-left:0;padding-left:0;border-top:1.500px solid #1c434826;padding-top:20px;text-align:center}.par8 [lang=ar]{text-align:center}.fab8 .sgs[data-n='1'] span{white-space:nowrap}
+}
+
+/* ===== 29 dec : la boite, le panier, le menu, comment c'est fait ===== */
+/* 1. la boite. Ordinateur : l'image, puis la somme et son bouton ; en face, le bouton qui remplit ; les deux finissent sur la meme ligne. Ce qu'il y a dedans passe dessous, d'un bord a l'autre : rien ne bouge quand on ajoute */
+@media(min-width:761px) and (min-aspect-ratio:1/1){
+.vo2{grid-template-columns:minmax(0,.96fr) minmax(0,1fr);grid-template-rows:1fr auto auto;row-gap:0;align-items:stretch}
+.vs2 button{font-size:clamp(12.6px,1.065vw,14.5px)}
+.vo2 .vb{display:contents}
+.vo2 .vbx{grid-area:1/1;align-self:start}
+.vo2 .vt{grid-area:2/1;margin-top:18px}.vo2 .vt .b{min-height:52px;align-self:flex-end}
+.vo2 .vl{grid-area:3/1/4/3;margin-top:clamp(18px,2.6svh,26px)}
+.vo2 .vc{grid-area:1/2/3/3;display:flex;flex-direction:column}
+.vo2 .vr2{margin-top:auto;padding-top:clamp(18px,3.4svh,34px)}
+.vr2 .bm9{align-self:end}
+/* ramadan : les trois moments d'abord, sur toute la largeur */
+.vo2.ra9{grid-template-rows:auto 1fr auto auto}.ra9 .vm3{grid-area:1/1/2/3;margin-bottom:clamp(22px,3svh,32px)}.ra9 .vbx{grid-row:2}.ra9 .vt{grid-row:3}.ra9 .vl{grid-row:4}.ra9 .vc{grid-row:2/4}
+/* le nom, le poids et le prix gardent la meme hauteur pour tous : changer de produit ne deplace pas les boutons */
+.vn2{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline}.nmv,.pdv{grid-column:1/-1}.nmv{display:grid;align-content:end;min-height:calc(clamp(24px,2.5vw,36px)*3.24)}.pdv{min-height:44px}.db9{margin:0 0 0 18px}
+}
+@media(min-width:761px) and (max-width:1180px) and (min-aspect-ratio:1/1){.vo2{grid-template-columns:minmax(0,.78fr) minmax(0,1fr)}}
+/* 2. encore un : le bouton cede sa droite au « moins » */
+.bm9{position:relative;display:grid;margin-top:14px;width:min(100%,290px)}
+.vr2 .bm9 .mb{grid-area:1/1;margin:0;width:100%;min-height:52px;align-self:auto;justify-self:stretch;clip-path:inset(0);transition:clip-path .34s var(--e),background .25s,opacity .2s}
+.bm9 .mb>span{display:flex;align-items:center;gap:10px;transition:transform .34s var(--e)}
+.bm9.en9 .mb{clip-path:inset(0 60px 0 0)}.bm9.en9 .mb>span{transform:translateX(-30px)}
+.pl9{position:relative;width:16px;height:16px;flex:none;margin-left:-4px}.pl9::before,.pl9::after{content:"";position:absolute;left:0;top:7px;width:16px;height:2px;background:currentColor}.pl9::after{transform:rotate(90deg)}.mb:not(.ec9) .pl9{display:none}.mb em{font-style:normal}
+.mo9{position:absolute;right:0;top:0;bottom:0;width:52px;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--n);color:var(--n);opacity:0;visibility:hidden;transform:translateX(-10px);transition:opacity .2s,transform .34s var(--e),visibility 0s .34s,background .2s,color .2s}
+.mo9::before{content:"";width:16px;height:2px;background:currentColor}
+.en9 .mo9{opacity:1;visibility:visible;transform:none;transition:opacity .24s .06s,transform .34s var(--e),visibility 0s,background .2s,color .2s}
+@media(hover:hover){.mo9:hover{background:var(--n);color:#fff}}
+.db9{min-height:1.35em;margin-top:2px;font-size:15.5px;line-height:1.35;color:var(--f);opacity:0;transition:opacity .25s}.db9.la{opacity:1}.db9 b{font-weight:600;color:var(--n)}
+.pxv{margin-bottom:0}
+@media(max-width:760px),(max-aspect-ratio:1/1){.ra9 .vm3{order:-2;margin:0}.vr2 .bm9{grid-column:1/-1;grid-row:2;width:100%;margin-top:16px}.db9{text-align:center}.pdv.fx~.db9{text-align:left}}
+/* 3. le menu : une seule feuille blanche descend du haut de l'ecran, derriere le logo ; ce qu'elle porte ne bouge presque pas, elle le decouvre. Le logo et « Panier » changent de couleur quand elle passe */
+.rayons{--ds:var(--h);--dx:0px;padding:0;max-height:none;overflow:hidden;animation:none;box-shadow:0 calc(-1*var(--ds)) 0 0 #fff;transform:translateY(calc(-100% - var(--ds) - var(--dx)));transition:transform .42s cubic-bezier(.32,.72,0,1)}
+.rayons:not(.vu9){visibility:hidden}
+.rin9{overflow:hidden auto;background-color:#fff;overscroll-behavior:contain;max-height:calc(100dvh - var(--h));transform:translateY(calc(100% + var(--ds) + var(--dx) - 16px));transition:transform .42s cubic-bezier(.32,.72,0,1)}
+/* le bas de l'iPhone prend la couleur de ce fond : blanc, puis nuit quand le pied du menu touche le bord (fond9) */
+.bl9{display:flow-root;background:#fff;padding:clamp(18px,2.4vw,34px) var(--m) 0}.rayons .pm{margin:0}
+.rayons:not(.va9),.rayons:not(.va9)>.rin9{will-change:transform}
+.rayons.va9,.rayons.va9>.rin9{transform:none;transition-duration:.56s}
+.haut.ouvert{transition:color .2s,background .2s,transform .45s var(--e)}.haut.nuit.ouvert{transition:color .2s,background 0s,transform .45s var(--e)}
+.haut.vite9{transition:color .16s,background 0s,transform .45s var(--e)}.haut.nuit.vite9{transition:color .16s,background .3s .22s,transform .45s var(--e)}
+@media(max-width:500px){.rayons{--ds:var(--hm8);--dx:60px;min-height:0;max-height:none}.rin9{min-height:calc(100dvh - var(--hm8));max-height:calc(100dvh - var(--hm8))}}
+/* le panier : ouvert (.la) veut dire pose, invisible, tout calcule ; il glisse a la classe suivante (.va9) */
+.tiroir:not(.va9){will-change:transform}
+.voile{transition:opacity .42s,visibility .42s}
+/* la fiche : son ombre et son trou sont peints, plus de filtre ni de masque a recalculer */
+.omb,.fpt .omb{filter:none}
+.fch{-webkit-mask:none;mask:none;overflow:hidden;background:linear-gradient(#cfc3ad,#cfc3ad) 50% 13px/2px 8px no-repeat,radial-gradient(circle at 50% 21px,var(--c) 7px,#FEFDFB 7.7px);box-shadow:5px 9px 20px rgba(16,34,38,.2)}
+.flt.long{-webkit-mask:none;mask:none}
+.flt.long::before,.flt.long::after{content:"";position:sticky;z-index:1;display:block;height:18px;pointer-events:none}
+.flt.long::before{top:0;margin-bottom:-18px;background:linear-gradient(#FEFDFB,#FEFDFB00)}
+.flt.long::after{bottom:0;margin-top:-18px;background:linear-gradient(#FEFDFB00,#FEFDFB)}
+/* 4. la courbe aux treize motifs */
+.bd9{position:absolute;z-index:-1;left:0;top:0;pointer-events:none;display:block}.bd9 img{display:block;width:100%;height:100%}
+@media(min-width:761px) and (min-aspect-ratio:1/1){.bd9{width:var(--ax);height:100%}}
+@media(max-width:760px),(max-aspect-ratio:1/1){.tiroir{--ap:calc(100vw/6.2)}.bd9{width:100%;height:var(--ap)}}
+/* 5. la tete du panier, sur une ligne */
+.tiroir .ln9 .titre.dn{grid-template-columns:auto auto;column-gap:.52em!important;align-items:end!important}
+.ln9 .dn>.cbt{grid-area:1/1;margin:0 calc(var(--rb)*-1) -.13em calc(var(--lb)*-1)!important}
+.ln9 .dn>.ar{grid-area:1/2;width:calc(var(--W)*1em)!important;min-width:0;margin:0 0 calc(var(--de)*-1)!important}
+@media(min-width:761px) and (min-aspect-ratio:1/1){.tiroir .hp{min-height:clamp(74px,11.4svh,96px);padding-bottom:14px}.tiroir .hp .ln9 .titre.dn{font-size:min(clamp(24px,3.9svh,32px),calc((100vw - var(--lg) - var(--fw) - 96px)/(2*var(--W) + .52)))}.tiroir .re{bottom:4px}}
+@media(max-width:760px),(max-aspect-ratio:1/1){.tiroir{--h9:0px;--l9:clamp(0px,calc((100vw - 340px)*.066),26px)}.tiroir:is([data-e="2"],[data-e="3"],[data-e="4"]){--h9:clamp(20px,6.2vw,26px)}.tiroir .hp{min-height:calc(var(--ap)*.62 + clamp(49px,14.4vw,64px) + var(--h9) + var(--l9));padding-bottom:6px}.tiroir .hp .ln9 .titre.dn{font-size:min(clamp(19px,5.6vw,26px),calc((100vw - 2*var(--m) - 96px)/(2*var(--W) + .52)))}.tiroir .hp .tq:not(.ln9) .titre.dn{font-size:min(clamp(16px,5.3vw,24px),calc((100vw - 2*var(--m) - 96px)/var(--W)))}.tiroir .fermer,.tiroir .re{bottom:var(--h9)}}
+/* 6. comment c'est fait, en quelques mots */
+/* la barre est devant chaque mot ; au debut d'une ligne elle tombe hors du cadre, on ne la voit pas */
+.fa9{display:block;overflow:hidden;font-size:14px;line-height:1.36;color:var(--f)}.fa9 span{display:inline-block;position:relative;white-space:nowrap;margin:0 .74em 0 -1em;padding-left:1em}.fa9 span:last-of-type{margin-right:0}.fa9 span::before{content:"/";position:absolute;left:.36em;color:var(--t)}
+.n6 .fa9{min-height:2.72em;align-self:start}@container (min-width:270px){.n6 .fa9{min-height:1.36em}}
+.n6.n9{grid-template-rows:80px auto auto}
+.nuit .fa9{color:#ffffffd0}.nuit .fa9 span::before{color:var(--or)}
+.fiche .ch.fa9{font-size:17px;line-height:1.45;color:var(--n)}
+.une .phrase .fa9{color:var(--n)}
+@media(max-width:760px),(max-aspect-ratio:1/1){.n6.n9,.fr .n6.n9{grid-template-rows:calc(var(--f8)*3.55) auto auto;gap:6px}.fa9{font-size:13.7px}.fiche .ch.fa9{font-size:16px;line-height:1.42}}
+@container (max-width:178px){.n6 .fa9 span:nth-of-type(2):nth-last-of-type(2){display:none}}
+@media(max-width:350px){.fa9{font-size:13.4px}.fiche .ch.fa9{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.rayons,.rin9,.bm9 .mb,.bm9 .mb>span,.mo9{transition:none}}
+/* les gestes, en orange, apres ce qu'il y a dedans */
+.fab8 .sgs li{position:relative}
+.fab8 .g9 svg{color:#DF9446}.fab8 .g9 b{color:#C2701F}
+.g9::before{content:"";position:absolute;left:-10px;top:clamp(21px,1.85vw,28px);width:9px;height:9px;border:solid #1c434859;border-width:2px 2px 0 0;transform:rotate(45deg)}
+@media(min-width:761px) and (min-aspect-ratio:1/1){.fab8{grid-template-columns:auto minmax(0,1fr) minmax(0,236px);gap:clamp(24px,3.4vw,60px);padding-bottom:clamp(6px,.7vw,12px)}.fab8 .titre{--ft:clamp(22px,1.78vw,31px)}
+.fab8 .sgs[data-n='6'],.fab8 .sgs[data-n='7']{grid-template-columns:repeat(var(--nb),auto);column-gap:clamp(14px,1.5vw,26px)}.fab8 .sgs[data-n='7']{column-gap:clamp(11px,.95vw,22px);margin:0 -14px}.fab8 .sgs[data-n] li{min-width:54px}.fab8 .sgs[data-n='6'] li span,.fab8 .sgs[data-n='7'] li span{font-size:13.6px}.fab8 .sgs[data-n='6'] li b,.fab8 .sgs[data-n='7'] li b{font-size:16px}}
+@media(min-width:761px) and (max-width:1180px) and (min-aspect-ratio:1/1){.fab8{grid-template-columns:minmax(0,1fr) minmax(0,250px)}}
+@media(max-width:760px),(max-aspect-ratio:1/1){.fab8{padding-bottom:10px}.g9::before{left:-5px;top:22px}.fab8 .sgs[data-n]:not([data-n='4']) .g9:nth-child(3n+1)::before,.fab8 .sgs[data-n='4'] .g9:nth-child(odd)::before,.fab8 .sgs[data-n='5'] .g9:nth-child(4)::before{content:none}
+.fab8 .sgs[data-n='7'] li:nth-child(7){grid-column:3/5}}
