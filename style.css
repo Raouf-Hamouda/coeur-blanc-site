@@ -1,3 +1,4 @@
+:root{color-scheme:only light}
 @font-face{font-family:CBT;src:url(fonts/CBTexte.woff2) format("woff2");font-display:block}
 @font-face{font-family:Alex;src:url(fonts/Texte.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0-5FF,U+2000-2BFF}@font-face{font-family:Alex;src:url(fonts/TexteAr.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+600-6FF,U+FB50-FDFF,U+FE70-FEFF}
 :root{--col:calc((100vw - 2*var(--m) - 11*24px)/12 + 24px);--f:#2F5A5E;--n:#1C4348;--t:#5A9296;--o:#DF9446;--or:#E0B62A;--c:#F6F3EC;--gris:#5F7C7F;--m:clamp(16px,3.7vw,54px);--cr:#BE1330;--e:cubic-bezier(.22,.8,.2,1);--h:72px}
@@ -1070,3 +1071,4 @@ body.rm9 .x7{color:var(--n)}body.rm9 .x7::before{background:#12353a40}
 @media(min-width:761px) and (max-width:1180px) and (min-aspect-ratio:1/1){.fab8{grid-template-columns:minmax(0,1fr) minmax(0,250px)}}
 @media(max-width:760px),(max-aspect-ratio:1/1){.fab8{padding-bottom:10px}.g9::before{left:-5px;top:22px}.fab8 .sgs[data-n]:not([data-n='4']) .g9:nth-child(3n+1)::before,.fab8 .sgs[data-n='4'] .g9:nth-child(odd)::before,.fab8 .sgs[data-n='5'] .g9:nth-child(4)::before{content:none}
 .fab8 .sgs[data-n='7'] li:nth-child(7){grid-column:3/5}}
+.pied:empty{visibility:hidden}
