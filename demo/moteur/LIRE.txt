@@ -1,0 +1,1 @@
+PHP pour le web : @php-wasm 3.1.73, https://github.com/WordPress/wordpress-playground, licence GPL-2.0-or-later (LICENSE.txt)

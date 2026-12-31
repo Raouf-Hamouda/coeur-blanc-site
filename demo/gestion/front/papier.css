@@ -1,0 +1,35 @@
+/* les papiers : une commande a glisser dans le sac, la feuille du jour. A5 a l'impression, lisible au telephone */
+@font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0}
+body{padding-bottom:48px;background:#e9f1f0;color:#17363b;font:400 15px/1.45 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+.outils{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:max(12px,env(safe-area-inset-top)) max(12px,calc(50% - 320px)) 12px;background:#e9f1f0}
+.outils a,.outils button{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:0;border-radius:99px;font:600 15px/1 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.outils a{background:#fff;color:#17363b}
+.outils button{background:#17363b;color:#fff}
+.outils :focus-visible{outline:2px solid #4b878b;outline-offset:2px}
+.bon{width:min(640px,calc(100% - 24px));margin:8px auto 20px;padding:36px 40px;border-radius:4px;background:#fff}
+.bon header{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding-bottom:22px;border-bottom:1.5px solid #17363b}
+.bon header img{display:block;width:auto;height:76px;margin:-4px 0 0 -4px}
+.bon header div{min-width:0;text-align:right}
+.no{margin-bottom:9px;font-weight:300;font-size:40px;line-height:1;letter-spacing:-.04em}
+.qui{display:flex;justify-content:space-between;gap:32px;padding:18px 0}
+.qui b{font-size:17px}
+.qui p+p{max-width:52%;text-align:right}
+table{width:100%;border-collapse:collapse}
+td{padding:11px 0;border-top:1px solid #d5e1df;vertical-align:top}
+.c{width:34px}
+.c:before{content:"";display:block;width:18px;height:18px;margin-top:2px;border:1.5px solid #17363b;border-radius:4px}
+.q{width:32px;font-weight:600}
+.p{padding-left:16px;text-align:right;white-space:nowrap}
+.l td{color:#4e6a6d}
+.t td{padding-top:14px;border-top:1.5px solid #17363b;font-weight:600;font-size:17px}
+header+table tr:first-child td{border-top:0;padding-top:18px}
+.note{margin-top:18px;padding:12px 14px;border-radius:4px;background:#eff5f4}
+@media(max-width:560px){.bon{padding:22px 18px}.bon header{gap:14px}.bon header img{height:60px}.no{font-size:32px}.qui{display:block}.qui p+p{max-width:none;margin-top:8px;text-align:left}}
+@page{size:A5;margin:11mm}
+@media print{body{padding:0;background:#fff;font-size:11pt}.outils{display:none}.bon{width:auto;margin:0;padding:0;border-radius:0;break-after:page}.bon:last-of-type{break-after:auto}.no{font-size:26pt}.qui b,.t td{font-size:12.5pt}.qui{display:flex}.qui p+p{max-width:52%;margin:0;text-align:right}tr{break-inside:avoid}}
+
+/* la feuille de route : une page A4, les arrets dans l'ordre */
+.route{width:min(820px,calc(100% - 24px));page:route}.route .no{font-size:34px}.route .q{width:30px}.route .pt{color:#4e6a6d;font-size:.92em}.route i{color:#4e6a6d}
+@page route{size:A4;margin:13mm}
+@media print{.route{width:auto}.route .no{font-size:22pt}}

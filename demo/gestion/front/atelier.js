@@ -1,0 +1,20 @@
+/* L'ATELIER dans la gestion : l'outil de dessin entier, dans l'écran. Posts, stories, affiches, étiquettes, prix, images du site.
+   Il dessine tout dans le navigateur ; la gestion lui donne les prix du jour et garde ce qu'il fait. Au téléphone : ce qui est fait, à envoyer. */
+'use strict';
+/** l'outil, quand il est ouvert et prêt */
+const outil9 = () => { try { const w = $('.atl9')?.contentWindow; return w?.PRET ? w : null } catch { return null } };
+const visuel9 = () => { const w = outil9(); if (w) return w.STU.accueil(); if (matchMedia('(max-width:900px)').matches) dis('On dessine sur un ordinateur. Ici, on envoie ce qui est fait.'); va('atelier') };
+V.atelier = async () => {
+  const me = tour, tel = matchMedia('(max-width:900px)'), dinars = v => v > 0 ? v.toFixed(3).replace('.', ',') : '';
+  window.ATELIER9 = { ici: CB.ici, mot: () => CB.mot, va, aide: () => aide9(), pack: k => S.vit.packs[k]?.p || 0, prix: k => { try { const f = fro(k); if (!f) return null; const p = f.u === 'piece'; return { p: dinars(p ? f.p : prixDe(k, 1000)), u: !p ? 'le kilo' : ['smen', 'yaourt', 'rape'].includes(k) ? 'le pot' : 'la pièce' } } catch { return null } } };
+  const cadre = (k, cls) => H('iframe', { class: cls, title: 'L’Atelier', src: `${CB.ici}atelier/page.html?v=${CB.v}${k ? '#' + encodeURIComponent(k) : ''}` });
+  if (!tel.matches) {
+    const f = cadre(S.chemin.slice(1).join('/'), 'atl9'), el = H('div', { class: 'atb9' }, H('p', { class: 'mute' }, 'L’Atelier s’ouvre…'), f); pose(el); document.body.classList.add('plein9', 'atl91'); setTimeout(lentille, 30);
+    f.onload = () => f.classList.add('la9'); addEventListener('cb-sort', () => { document.body.classList.remove('plein9', 'atl91'); setTimeout(lentille, 30); try { f.contentWindow.STU?.quitte9() } catch { } }, { once: true }); return;
+  }
+  const r = await api('atelier/tout'); if (me !== tour) return; const vue = d => `${CB.ici}api/atelier/v/e_${encodeURIComponent(d.cle)}.webp?${d.t}`;
+  /** l'image en grand se refait ici, à sa vraie taille, puis se partage */
+  const envoie = d => { const dit = H('p', { class: 'mute', role: 'status' }, 'L’image se prépare…'), f = cadre(d.cle, 'atc9'), b = btn('Envoyer ou enregistrer', 'send', async () => { if (!b.im) return; const x = new File([b.im], (d.nom || 'Dessin').replace(/[\\/:*?"<>|]+/g, ' ') + '.png', { type: 'image/png' }); if (navigator.canShare?.({ files: [x] })) return navigator.share({ files: [x] }).catch(() => { }); const a = H('a', { href: URL.createObjectURL(x), download: x.name }); document.body.append(a); a.click(); a.remove() }, 'do'); b.disabled = true;
+    const w = fen(d.nom || 'Dessin', H('div', { class: 'db stack' }, H('img', { class: 'atg9', src: vue(d), alt: '' }), dit, f), [btn('Fermer', null, () => w.close(), 'q'), b], { w: 520 }), t0 = Date.now(), suis = async () => { if (!f.isConnected) return; const s = f.contentWindow?.STU; if (!s?.doc || s.doc.cle !== d.cle) { if (Date.now() - t0 > 45000) return dit.textContent = 'L’image ne vient pas. Ouvrez L’Atelier sur un ordinateur.'; return setTimeout(suis, 300) } try { await s.photosPretes(s.doc.objs); const D = s.doc, k = s.toileDe(D, 0, { s: D.unite === 'px' ? 1 : Math.min(300 / 25.4, 3000 / Math.max(D.l, D.h)) }); b.im = await new Promise(o => k.toBlob(o, 'image/png')); b.disabled = !b.im; if (b.im) $('.atg9', w.el || document).src = URL.createObjectURL(b.im); dit.textContent = b.im ? 'Prête.' : 'Cette image est trop grande pour ce téléphone.' } catch { dit.textContent = 'L’image ne vient pas. Ouvrez L’Atelier sur un ordinateur.' } }; suis() };
+  pose(barre('design', 'L’Atelier', r.docs.length || null, []), H('div', { class: 'stack' }, H('p', { class: 'mute' }, 'On dessine sur un ordinateur. Ici, touchez une création pour l’envoyer.'), r.docs.length ? H('div', { class: 'atd9' }, r.docs.map(d => H('button', { type: 'button', onclick: () => envoie(d) }, H('img', { src: vue(d), alt: '', loading: 'lazy' }), H('b', {}, d.nom || 'Dessin')))) : vide('design', 'Rien encore', 'Ouvrez L’Atelier sur un ordinateur : posts, affiches, étiquettes et prix se font là-bas, et arrivent ici.')));
+};

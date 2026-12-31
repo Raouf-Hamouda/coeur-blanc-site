@@ -1,0 +1,17 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#e6f0ee"><title>Cœur Blanc, la gestion (démo)</title><link rel="icon" href="/coeur-blanc-site/demo/gestion/front/signe.svg">
+<style>@font-face{font-family:T;src:url(/coeur-blanc-site/fonts/Texte.woff2) format("woff2")}*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:linear-gradient(180deg,#dfecea,#f3f7f6);color:#1C4348;font:400 17px/1.5 T,system-ui,sans-serif;text-align:center;padding:24px}main{width:min(420px,100%)}img{width:150px;display:block;margin:0 auto 26px}p{margin:0 0 8px}.b{height:2px;background:#1c434826;margin:26px auto 0;width:220px}.b i{display:block;height:100%;width:0;background:#1C4348;transition:width .3s}.q{color:#1c4348b8;font-size:15px}a.a,button{display:block;width:100%;height:52px;line-height:50px;border:1.5px solid #1C4348;background:none;color:#1C4348;font:inherit;line-height:50px;text-decoration:none;margin-top:10px;cursor:pointer;padding:0 14px}a.a:first-of-type{background:#1C4348;color:#fff}[hidden]{display:none!important}</style></head><body><main>
+<img src="/coeur-blanc-site/demo/gestion/front/logo.svg" alt="Cœur Blanc"><div id="o"><p id="m">La gestion s’ouvre</p><p class="q" id="q">Démo : tout est inventé, rien ne part à la boutique.</p><div class="b"><i id="i"></i></div></div>
+<div id="c" hidden><p id="t">La démo de la gestion</p><p class="q">Les commandes et les clients sont inventés. Ce que vous changez reste sur cet appareil.</p><a class="a" id="g" href="/coeur-blanc-site/demo/gestion/">Ouvrir la gestion</a><a class="a" href="/coeur-blanc-site/demo/">Voir le site de la démo</a><button type="button" id="n">Tout remettre au début</button></div></main>
+<script>
+const B='/coeur-blanc-site/demo/',$=i=>document.getElementById(i),q=new URLSearchParams(location.search),ou=(()=>{let v=q.get('vers')||(location.pathname===B||q.has('ouvre')||q.has('sorti')?B+'gestion/':location.pathname+location.search);v+=location.hash;return v.startsWith(B)?v:B+'gestion/'})();
+const non=(a,b)=>{$('m').textContent=a;$('q').textContent=b;document.querySelector('.b').hidden=true};
+const dit=m=>new Promise((o,n)=>{const c=new MessageChannel;c.port1.onmessage=e=>e.data.ok?o():n(Error(e.data.dit));navigator.serviceWorker.ready.then(r=>r.active.postMessage(m,[c.port2]))});
+async function ouvre(m,v){$('c').hidden=true;$('o').hidden=false;
+ if(!('serviceWorker'in navigator)||!('DecompressionStream'in window))return non('Ouvrez ce lien dans Safari ou Chrome','La démo ne tourne pas dans cette fenêtre. Copiez l’adresse et ouvrez-la dans votre navigateur.');
+ navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.demo==='part')$('i').style.width=e.data.n*100+'%'});
+ try{await navigator.serviceWorker.register(B+'sw.js',{scope:B,updateViaCache:'none'});await dit(m);$('i').style.width='100%';if(v===location.pathname+location.search+location.hash)location.reload();else location.replace(v)}catch(e){console.error(e);non('La démo ne s’ouvre pas','Vérifiez la connexion, puis rechargez la page.')}}
+if(q.has('sorti')){$('o').hidden=true;$('c').hidden=false;$('t').textContent='Vous êtes sorti de la gestion';$('g').onclick=e=>{e.preventDefault();ouvre('rentre',B+'gestion/')}}
+else if(q.has('menu')){$('o').hidden=true;$('c').hidden=false}
+else ouvre('ouvre',ou);
+$('n').onclick=()=>ouvre('neuf',B+'gestion/');
+</script></body></html>
