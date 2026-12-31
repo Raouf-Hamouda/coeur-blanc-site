@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /coeur-blanc-site/gestion/
+Sitemap: https://raouf-hamouda.github.io/coeur-blanc-site/sitemap.xml

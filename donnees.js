@@ -5,9 +5,10 @@ gouda:{n:'Gouda',f:'pressees',t:'Pâte pressée, affinée de 4 à 12 semaines.',
 testouri:{n:'Testouri',f:'pressees',t:'Notre premier fromage. Nature, au poivre, au cumin ou au thym.',lait:'Lait de ferme',age:'Pâte cuite',v:['Nature','Poivre','Cumin','Thym'],pour:'Les sandwiches, les tajines et les gratins'},
 smen:{n:'Smen',f:'laitiers',t:'Au lait de ferme, en bocal.',lait:'Lait de ferme',age:'',v:[],pour:'Le couscous et les pâtes'},
 mozzarella:{n:'Mozzarella',f:'filees',t:'Blanche et tendre. Cerise, en tresse ou maxi.',lait:'Lait de ferme',age:'Fraîche',v:['Cerise','Tresse','Maxi'],pour:'La pizza et la salade de tomates',enc:1,fond:1},
-edam:{n:'Edam',f:'pressees',t:'Croûte jaune, cœur blanc. Affiné de 4 à 12 semaines.',lait:'100 % lait de ferme',age:'4 à 12 semaines',v:[],pour:'Le plateau et le petit déjeuner',fond:1},
+edam:{n:'Edam',f:'pressees',t:'Croûte rouge, cœur blanc. Affiné de 4 à 12 semaines.',lait:'100 % lait de ferme',age:'4 à 12 semaines',v:[],pour:'Le plateau et le petit déjeuner',fond:1},
 ricotta:{n:'Ricotta',f:'frais',t:'Toute fraîche, 100 % lait de ferme.',lait:'100 % lait de ferme',age:'Fraîche',v:[],pour:'Les dattes, le miel, les gâteaux'},
 halloumi:{n:'Halloumi',f:'pressees',t:'Notre nouveau fromage, à griller.',lait:'Lait de ferme',age:'Nouveau',v:[],pour:'La poêle et le barbecue',enc:1},
+sicilien:{n:'Sicilien',f:'frais',t:'Tout frais, nature, à trancher.',lait:'Lait de ferme',age:'Frais',v:[],pour:'La salade méchouia et le kaskrout'},
 sardaigne:{n:'Sardaigne',f:'frais',t:'Fraîche. Nature, à l’ail, au persil ou au basilic.',lait:'Lait de ferme',age:'Fraîche',v:['Nature','Ail','Persil','Basilic'],pour:'La salade et les sandwiches'},
 tomme:{n:'Tomme de chèvre',c:'Chèvre',f:'pressees',t:'Un fromage de caractère, au lait de chèvre.',lait:'Lait de chèvre, 100 % lait de ferme',age:'4 à 12 semaines',v:[],pour:'La fin du repas'},
 beurre:{n:'Beurre',f:'laitiers',t:'Toujours frais, en boutique.',lait:'Lait de ferme',age:'Frais',v:[],pour:'Le pain chaud'},
@@ -22,7 +23,7 @@ const ACCUEIL=['gouda','testouri','smen','mozzarella','edam','ricotta','halloumi
 const TOUS=Object.keys(FROMAGES);
 /* les packs : contenus et prix des annonces de mars 2024 */
 const PACKS={
-gourmandise:{n:'Gourmandise',ar:'banna',p:36.2,l:[['ricotta','Ricotta','300 g'],['sardaigne','Sardaigne ail et persil','300 g'],['testouri','Testouri','200 g'],['mozzarella','Mozzarella cerise','250 g'],['','Sicilien','200 g']]},
+gourmandise:{n:'Gourmandise',ar:'banna',p:36.2,l:[['ricotta','Ricotta','300 g'],['sardaigne','Sardaigne ail et persil','300 g'],['testouri','Testouri','200 g'],['mozzarella','Mozzarella cerise','250 g'],['sicilien','Sicilien','200 g']]},
 sannafa:{n:'Sannafa',ar:'sannafa',p:45.8,l:[['ricotta','Ricotta','300 g'],['rape','Râpé trois fromages','200 g'],['mozzarella','Mozzarella','250 g'],['mozzarella','Mozzarella cerise','250 g'],['beurre','Beurre','200 g'],['smen','Smen','250 g']]},
 ram:{n:'Ramadan',ar:'ramadan',p:45.6,ex:1,l:[['lben','Lben','2 x 0,5 l','à la rupture du jeûne'],['gouda','Gouda','300 g','dans la brik'],['testouri','Testouri','200 g','dans le tajine'],['smen','Smen','250 g','dans la chorba'],['ricotta','Ricotta','300 g','avec les dattes'],['beurre','Beurre','200 g','sur la tabouna']]},
  shour:{n:'S’hour',ar:'shour',p:11.5,l:[['raieb','Raïeb','2 x 0,5 l','bien froid'],['yaourt','Yaourt','4 pots','avec du miel'],['ricotta','Ricotta','300 g','sur le pain chaud']]}};
@@ -41,9 +42,9 @@ const VENTE={smen:['pot',250],raieb:['bouteille',500],lben:['bouteille',500],yao
 /* le plateau : tant que la fromagerie n'a pas saisi son prix au kilo dans « Gestion », un exemple, annonce comme tel (le niveau de ses packs : Gourmandise, 36,200 DT pour 1,25 kg) */
 const PLATEAU_KG=30;
 /* prix d'EXEMPLE en DT : au kilo, ou a la piece. Ils tombent juste avec les packs (36,200, 45,800, 11,500). Chaque vrai prix saisi dans « Gestion » prend la place du sien */
-const EXEMPLE={gouda:[42],testouri:[38],edam:[40],halloumi:[46],sardaigne:[38],mozzarella:[34],ricotta:[15],tomme:[58],brillat:[62],pecorino:[60],beurre:[30],smen:[11.3,'piece'],rape:[7,'piece'],raieb:[2,'piece'],lben:[1.8,'piece'],yaourt:[.75,'piece']},SICILIEN=21;
+const EXEMPLE={gouda:[42],testouri:[38],edam:[40],halloumi:[46],sardaigne:[38],sicilien:[21],mozzarella:[34],ricotta:[15],tomme:[58],brillat:[62],pecorino:[60],beurre:[30],smen:[11.3,'piece'],rape:[7,'piece'],raieb:[2,'piece'],lben:[1.8,'piece'],yaourt:[.75,'piece']},SICILIEN=21;
 const PSAC={};
 /* va bien avec */
-const AVEC={gouda:['tomme','edam','beurre'],testouri:['gouda','smen','sardaigne'],smen:['lben','pecorino','raieb'],mozzarella:['rape','ricotta','pecorino'],edam:['gouda','beurre','testouri'],ricotta:['raieb','beurre','yaourt'],halloumi:['sardaigne','testouri','lben'],sardaigne:['halloumi','gouda','brillat'],tomme:['brillat','gouda','beurre'],beurre:['ricotta','edam','raieb'],brillat:['tomme','pecorino','sardaigne'],pecorino:['smen','brillat','mozzarella'],raieb:['ricotta','yaourt','beurre'],lben:['smen','raieb','testouri'],yaourt:['raieb','ricotta','beurre'],rape:['mozzarella','smen','ricotta']};
+const AVEC={gouda:['tomme','edam','beurre'],testouri:['gouda','smen','sardaigne'],smen:['lben','pecorino','raieb'],mozzarella:['rape','ricotta','pecorino'],edam:['gouda','beurre','testouri'],ricotta:['raieb','beurre','yaourt'],halloumi:['sardaigne','testouri','lben'],sardaigne:['halloumi','sicilien','gouda'],sicilien:['sardaigne','testouri','ricotta'],tomme:['brillat','gouda','beurre'],beurre:['ricotta','edam','raieb'],brillat:['tomme','pecorino','sardaigne'],pecorino:['smen','brillat','mozzarella'],raieb:['ricotta','yaourt','beurre'],lben:['smen','raieb','testouri'],yaourt:['raieb','ricotta','beurre'],rape:['mozzarella','smen','ricotta']};
 /* grammes de fromage dans une piece de chaque recette */
 const PAR={pizza:[200,'une pizza','pizzas'],pates:[50,'une assiette de pâtes','assiettes de pâtes'],makloub:[75,'un kaskrout','kaskrouts'],brik:[30,'une brik','briks']};
